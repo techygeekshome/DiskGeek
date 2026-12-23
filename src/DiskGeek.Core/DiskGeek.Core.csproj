@@ -11,7 +11,7 @@
          cross-platform. The Windows-only pieces of the API surface it exposes just throw
          PlatformNotSupportedException at runtime on other OSes - guarded the same way the Recycle
          Bin delete path is, via OperatingSystem.IsWindows()/[SupportedOSPlatform("windows")]. -->
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.1.12" />
+    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.0" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
   </ItemGroup>
 
