@@ -9,7 +9,7 @@
 [![Version](https://img.shields.io/github/v/release/techygeekshome/DiskGeek?label=version&color=4c9bff)](https://github.com/techygeekshome/DiskGeek/releases)
 [![Platform](https://img.shields.io/badge/platform-Windows-0078d4)](#-download--run)
 [![License](https://img.shields.io/badge/License-GPL--3.0-blue)](LICENSE)
-[![Made by TechyGeeksHome](https://img.shields.io/badge/made%20by-TechyGeeksHome-b191f2)](https://techygeekshome.info)
+[![Made by TechyGeeksHome](https://img.shields.io/badge/made%20by-TechyGeeksHome-b191f2)](https://techygeekshome.info/?utm_source=github&utm_medium=referral&utm_campaign=diskgeek)
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-ff5e5b)](https://ko-fi.com/techygeekshome)
 
 [Download](#-download--run) · [Features](#-what-it-does) · [Screenshots](#-screenshots) · [Build from source](#-build-from-source) · [License](#-license)
@@ -56,7 +56,7 @@ No installer bloat, no bundled offers, no telemetry. 100% free, no Pro tier, no 
 
 | What it is | Get it |
 | --- | --- |
-| Windows installer *(self-contained, .NET 8 / Avalonia UI)* | [**Download DiskGeek**](https://techygeekshome.info/diskgeek/) — free |
+| Windows installer *(self-contained, .NET 8 / Avalonia UI)* | [**Download DiskGeek**](https://techygeekshome.info/diskgeek/?utm_source=github&utm_medium=referral&utm_campaign=diskgeek) — free |
 
 Also available on [MajorGeeks](https://www.majorgeeks.com/files/details/diskgeek.html) and [Product Hunt](https://www.producthunt.com/products/diskgeek).
 
@@ -105,7 +105,7 @@ dotnet publish src/DiskGeek.App/DiskGeek.App.csproj -c Release -r win-x64 --self
 
 ## 🐛 Support & contributing
 
-Found a bug or have a request? [Open an issue](https://github.com/techygeekshome/DiskGeek/issues) or [get in touch](https://techygeekshome.info/contact/).
+Found a bug or have a request? [Open an issue](https://github.com/techygeekshome/DiskGeek/issues) or [get in touch](https://techygeekshome.info/contact/?utm_source=github&utm_medium=referral&utm_campaign=diskgeek).
 
 ## 📄 License
 
@@ -119,8 +119,8 @@ a distributed modification must publish its source under the same licence.
 
 <div align="center">
 
-Made with ❤️ by [**TechyGeeksHome**](https://techygeekshome.info)
+Made with ❤️ by [**TechyGeeksHome**](https://techygeekshome.info/?utm_source=github&utm_medium=referral&utm_campaign=diskgeek)
 
-[Website](https://techygeekshome.info) · [YouTube](https://www.youtube.com/channel/UCtEuFj1SMLiuRoucD1hv8dA) · [X](https://x.com/TechyGeeks1) · [Facebook](https://www.facebook.com/techygeeks.home) · [Instagram](https://www.instagram.com/andrewarmstrongtgh/)
+[Website](https://techygeekshome.info/?utm_source=github&utm_medium=referral&utm_campaign=diskgeek) · [YouTube](https://www.youtube.com/channel/UCtEuFj1SMLiuRoucD1hv8dA) · [X](https://x.com/TechyGeeks1) · [Facebook](https://www.facebook.com/techygeeks.home) · [Instagram](https://www.instagram.com/andrewarmstrongtgh/)
 
 </div>
