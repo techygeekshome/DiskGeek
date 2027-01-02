@@ -4,6 +4,7 @@ using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
 using DiskGeek.App.ViewModels;
+using TechyGeeksHome.Common;
 
 namespace DiskGeek.App.Views;
 
@@ -166,7 +167,7 @@ public partial class AboutDialog : Window
     {
         try
         {
-            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(SiteLinks.Label(url, "DiskGeek", "about")) { UseShellExecute = true });
         }
         catch
         {
