@@ -5,15 +5,27 @@ using Avalonia.Interactivity;
 using Avalonia.Platform.Storage;
 using DiskGeek.App.ViewModels;
 using DiskGeek.App.Views;
+using TechyGeeksHome.Common;
 
 namespace DiskGeek.App;
 
 public partial class MainWindow : Window
 {
+    /// <summary>Articles on our website for the Guides menu.</summary>
+    private static readonly Guide[] Guides =
+    {
+        new Guide("Free up disk space on Windows 11", "https://techygeekshome.info/free-up-disk-space-windows-11/"),
+        new Guide("Set up Storage Sense properly", "https://techygeekshome.info/windows-storage-sense-configuration/"),
+        new Guide("Shrink the WinSxS folder safely", "https://techygeekshome.info/clear-winsxs-folder-windows-11/"),
+        new Guide("Upgrade an SSD without reinstalling", "https://techygeekshome.info/upgrade-laptop-ssd-without-reinstalling/"),
+        new Guide("SSD or hard drive: which to buy", "https://techygeekshome.info/ssd-vs-hdd-2026/")
+    };
+
     public MainWindow()
     {
         InitializeComponent();
         DataContext ??= new MainWindowViewModel();
+        Extras.Attach(this, "DiskGeek", "https://techygeekshome.info/diskgeek/", Guides);
     }
 
     private async void OnBrowseClicked(object? sender, RoutedEventArgs e)
@@ -115,7 +127,7 @@ public partial class MainWindow : Window
 
         try
         {
-            Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(SiteLinks.Label(url, "DiskGeek", "update")) { UseShellExecute = true });
         }
         catch (Exception ex)
         {

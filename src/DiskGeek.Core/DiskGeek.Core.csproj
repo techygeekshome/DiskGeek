@@ -7,11 +7,14 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- Pure managed package (no native Windows dependency at compile time), so this builds fine
+    <!-- System.IO.FileSystem.AccessControl is a pure managed package (no native Windows dependency at compile time), so this builds fine
          cross-platform. The Windows-only pieces of the API surface it exposes just throw
          PlatformNotSupportedException at runtime on other OSes - guarded the same way the Recycle
          Bin delete path is, via OperatingSystem.IsWindows()/[SupportedOSPlatform("windows")]. -->
-    <PackageReference Include="SixLabors.ImageSharp" Version="3.2.0" />
+    <!-- The same version Avalonia already ships with the app. System.Drawing is only for TIFF,
+         which Skia cannot read. -->
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.11" />
     <PackageReference Include="System.IO.FileSystem.AccessControl" Version="5.0.0" />
   </ItemGroup>
 

@@ -21,4 +21,9 @@
     <ProjectReference Include="..\..\src\DiskGeek.Core\DiskGeek.Core.csproj" />
   </ItemGroup>
 
+  <!-- The shared files with no Avalonia in them, so the tests stay free of it too. -->
+  <ItemGroup>
+    <Compile Include="..\..\src\DiskGeek.App\Shared\SiteLinks.cs" Link="SiteLinks.cs" />
+    <Compile Include="..\..\src\DiskGeek.App\Shared\WhatsNew.cs" Link="WhatsNew.cs" />
+  </ItemGroup>
 </Project>

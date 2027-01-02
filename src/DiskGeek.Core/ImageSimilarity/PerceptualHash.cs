@@ -1,7 +1,5 @@
 using System.Numerics;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using SixLabors.ImageSharp.Processing;
+using SkiaSharp;
 
 namespace DiskGeek.Core.ImageSimilarity;
 
@@ -40,13 +38,10 @@ public static class PerceptualHash
     {
         try
         {
-            using var image = Image.Load<L8>(path);
-            image.Mutate(ctx => ctx.Resize(new ResizeOptions
-            {
-                Size = new Size(HashWidth, HashHeight),
-                Mode = ResizeMode.Stretch,
-                Sampler = KnownResamplers.Bicubic
-            }));
+            using var full = Load(path);
+            // Medium averages the picture down through smaller copies; High would skip most of its pixels.
+            using var image = full?.Resize(new SKImageInfo(HashWidth, HashHeight, SKColorType.Bgra8888), SKFilterQuality.Medium);
+            if (image is null) return null;
 
             ulong hash = 0;
             var bitIndex = 0;
@@ -54,7 +49,7 @@ public static class PerceptualHash
             {
                 for (var x = 0; x < HashWidth - 1; x++)
                 {
-                    if (image[x, y].PackedValue > image[x + 1, y].PackedValue)
+                    if (Brightness(image.GetPixel(x, y)) > Brightness(image.GetPixel(x + 1, y)))
                         hash |= 1UL << bitIndex;
                     bitIndex++;
                 }
@@ -68,12 +63,25 @@ public static class PerceptualHash
         }
         catch
         {
-            // ImageSharp throws several different exception types for "not a decodable image"
-            // (unknown format, corrupt content, unsupported variant, plus plain I/O/permission
-            // errors) - all of them mean the same thing here: skip this file and move on.
+            // A corrupt or unsupported picture and plain I/O or permission errors all mean the same
+            // thing here: skip this file and move on.
             return null;
         }
     }
+
+    private static SKBitmap? Load(string path)
+    {
+        if (!OperatingSystem.IsWindows() || !Path.GetExtension(path).StartsWith(".tif", StringComparison.OrdinalIgnoreCase))
+            return SKBitmap.Decode(path);
+
+        using var tiff = new System.Drawing.Bitmap(path);
+        using var png = new MemoryStream();
+        tiff.Save(png, System.Drawing.Imaging.ImageFormat.Png);
+        png.Position = 0;
+        return SKBitmap.Decode(png);
+    }
+
+    private static int Brightness(SKColor c) => c.Red * 299 + c.Green * 587 + c.Blue * 114;
 
     /// <summary>Number of differing bits between two hashes — 0 means identical-looking thumbnails, 64 means completely different.</summary>
     public static int HammingDistance(ulong a, ulong b) => BitOperations.PopCount(a ^ b);

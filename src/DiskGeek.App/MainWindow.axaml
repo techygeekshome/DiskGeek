@@ -109,6 +109,8 @@
 
           <StackPanel DockPanel.Dock="Bottom" Spacing="10">
             <StackPanel Spacing="6">
+              <Button x:Name="WhatsNewButton" Classes="ghost" Content="See what's new" IsVisible="False" />
+              <Button x:Name="GuidesButton" Classes="ghost" Content="Guides" />
               <Button Classes="ghost" Content="Check for updates" Command="{Binding Updates.CheckNowCommand}" />
               <Button Classes="ghost" Content="About" Click="OnAboutClicked" />
             </StackPanel>
